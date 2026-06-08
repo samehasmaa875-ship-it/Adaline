@@ -1,0 +1,49 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+samples=50
+cats_x1=np.random.uniform(5,10,samples)
+cats_x2=np.random.uniform(5,10,samples)
+cats_lap=np.ones(samples)
+Cats=np.column_stack([cats_x1,cats_x2])
+
+
+dogs_x1=np.random.uniform(0,4,samples)
+dogs_x2=np.random.uniform(0,4,samples)
+dogs_lap=-1*np.ones(samples)
+Dogs=np.column_stack([dogs_x1,dogs_x2])
+
+Xvalues=np.vstack([Cats,Dogs])
+Yvalues=np.hstack([cats_lap,dogs_lap])
+bais_X=np.column_stack([np.ones(len(Xvalues)),Xvalues])
+print(Yvalues)
+print(bais_X)
+
+
+
+weigts=np.random.rand(3)
+U=0.01
+
+epochs=1000
+Vcost=np.zeros(epochs)
+
+for i in range(epochs):
+    Z=weigts @ bais_X.T
+    # error= Z-Yvalues
+    # weigts=weigts + U*(bais_X.T @error)/len(Xvalues)
+    error = Yvalues - Z
+    weigts = weigts + U * (bais_X.T @ error) / len(Xvalues)
+    Cost=np.mean((Z-Yvalues)**2)
+    # Vcost[i]=error
+    if Cost < 1e-5:
+        break
+
+# x=np.linspace(-10,12,100)
+# y=-(weigts[1]*Xvalues[:,0]+weigts[0])/weigts[2]
+x = np.linspace(-1, 11, 100)
+y = -(weigts[1]*x + weigts[0]) / weigts[2]
+plt.figure(figsize=(10,10))
+plt.plot(x,y)
+plt.scatter(cats_x1,cats_x2)
+plt.scatter(dogs_x1,dogs_x2)
+plt.show()
